@@ -1,0 +1,7 @@
+# Optional rates in USD per million tokens. Use the model ID from your endpoint.
+# model-id:
+#   - context: default
+#     input: 1.0
+#     cache_input: 0.5
+#     cache_write: 1.0
+#     output: 2.0
