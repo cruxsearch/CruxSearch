@@ -21,6 +21,7 @@ final answers with the dataset's accepted answers and reports accuracy and
 | `base/runner/`, `base/utils/` | Executes batches, resumes completed tasks, and handles logs, images, and usage statistics. |
 | `data/` | Holds task files and images supplied by the user. |
 | `scripts/` | Contains shell entry points for inference and evaluation. |
+| `services/` | Reference implementation of the HTTP tool services (search, page reading, image search, cropping, upload, download). |
 | `requirements.txt`, `global.env.example` | Lists Python dependencies and service settings. |
 
 ## Setup
@@ -40,11 +41,58 @@ Set the model names and credentials in `.env`. For an OpenAI-compatible
 service, set `OPENAI_API_KEY` and `LITELLM_URL` for that endpoint. For native
 Claude or Gemini APIs, use the provider variables in the template. Inference also
 requires HTTP endpoints for the web and image tools. Their request and response
-formats are defined in `base/tools/`. Scoring existing trajectories requires
-the task records and a judge endpoint.
+formats are defined in `base/tools/`; a runnable reference implementation is
+included in `services/` (see [Tool services](#tool-services)). Scoring existing
+trajectories requires the task records and a judge endpoint.
 
 Place the dataset's task records and images under `data/`. Both entry points
 accept `--data_dir` to read another location. [Dataset layout and accepted fields](data/README.md)
+
+## Tool services
+
+The agent calls eight HTTP endpoints for web search, page reading, page
+summarization, text-to-image and image-to-image search, cropping, upload, and
+download. `services/` implements all of them in a single FastAPI app:
+
+```bash
+cd services
+python -m pip install -r requirements.txt
+cp .env.example .env          # fill in the values listed below
+set -a; source .env; set +a
+uvicorn app.main:app --host 0.0.0.0 --port 8080
+```
+
+Point the agent's tool URLs at the service:
+
+```bash
+WEB_SEARCH_URL=http://localhost:8080/search
+WEB_FETCH_URL=http://localhost:8080/fetch
+WEB_FETCH_AND_SUMMARY_URL=http://localhost:8080/fetch_and_summary
+TEXT_TO_IMAGE_SEARCH_URL=http://localhost:8080/text_to_image_search
+IMAGE_TO_IMAGE_SEARCH_URL=http://localhost:8080/image_to_image_search
+IMAGE_CROP_SEARCH_URL=http://localhost:8080/image_crop
+IMAGE_UPLOAD_URL=http://localhost:8080/upload
+IMAGE_DOWNLOAD_URL=http://localhost:8080/download
+```
+
+`PUBLIC_BASE_URL` must be reachable by the agent, because crop and upload return
+absolute image URLs that the agent fetches and passes to the model. Endpoint
+contracts and provider details are in
+[`services/README.md`](services/README.md).
+
+### Which capabilities need a key
+
+| Capability | Variable | Required? | Without a key |
+| --- | --- | --- | --- |
+| Web search, Google Images, Google Lens | `SERPER_API_KEY` | **Yes** for Google-backed results | falls back to Wikipedia/Wikimedia search (degraded); reverse image search returns nothing |
+| Page reading | `JINA_API_KEY` | Optional | Jina Reader works without a key but is rate-limited; the service extracts text from raw HTML on failure |
+| Page summarization | `SUMMARY_API_KEY`, `SUMMARY_BASE_URL`, `SUMMARY_MODEL` | Optional | returns an extractive summary instead of an LLM summary |
+| Crop, upload, download | – | No | fully local (Pillow plus disk storage) |
+| Inference and judging | `OPENAI_API_KEY`, `LITELLM_URL` (or native provider keys), `MODEL_NAME`, `JUDGE_MODEL` | **Yes** | – |
+
+The original deployment wrapped Serper (Google web, Images, and Lens) and Jina
+Reader, so `SERPER_API_KEY` is the one external key that matters for benchmark
+behaviour.
 
 ## Inference
 

@@ -11,3 +11,4 @@ outputs/
 .DS_Store
 data/*
 !data/README.md
+services/_storage/
