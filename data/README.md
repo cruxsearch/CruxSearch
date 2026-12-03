@@ -1,12 +1,15 @@
 # CruxSearch task data
 
-Place the CruxSearch task file and its images in this directory. The inference
-and evaluation commands both accept a different location through `--data_dir`.
+The [CruxSearch dataset](https://huggingface.co/datasets/sunminhao/CruxSearch)
+contains 223 tasks. Of these, 192 have input images and 31 are text-only.
+Follow the [download instructions](../README.md#quickstart) to populate this
+directory. The inference and evaluation commands also accept a different
+location through `--data_dir`.
 
 ```text
 data/
-├── merged.jsonl
-└── images/
+├── benchmark.jsonl    # 223 tasks
+└── images/            # 286 JPEG files
 ```
 
 The loader reads all `*.jsonl` files in the directory. Each line describes one
@@ -22,5 +25,3 @@ include `family` in the task record to report family-level scores.
 
 If there are no JSONL files, the loader reads one task per JSON file and uses the
 filename stem as its ID. Keep the same task files for inference and scoring.
-
-[CruxSearch dataset](https://huggingface.co/datasets/sunminhao/CruxSearch)

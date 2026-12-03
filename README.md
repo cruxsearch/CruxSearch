@@ -8,13 +8,14 @@
 <p align="center">
   <a href="https://cruxsearch.github.io/">Project page</a> ·
   <a href="https://arxiv.org/abs/2612.02042">Paper (arXiv)</a> ·
+  <a href="https://huggingface.co/datasets/sunminhao/CruxSearch">Dataset (Hugging Face)</a> ·
   <a href="https://cruxsearch.github.io/#leaderboard">Leaderboard</a> ·
   <a href="#quickstart">Quickstart</a> ·
   <a href="#citation">Cite</a>
 </p>
 
 <p align="center">
-  <img src="docs/assets/release-roadmap.svg" width="100%" alt="Release roadmap. Paper available on arXiv. Inference and evaluation code available in this repository. Dataset planned.">
+  <img src="docs/assets/release-roadmap.svg" width="100%" alt="Release roadmap. Paper on arXiv, code in this repository, and data on Hugging Face.">
 </p>
 
 ## Inside the benchmark
@@ -39,7 +40,15 @@ cp global.env.example .env
 
 **2. Configure the agent.** Set `MODEL_NAME` for inference, `JUDGE_MODEL` for scoring, and your provider credentials in the root `.env`. For an OpenAI-compatible endpoint, set both `LITELLM_URL` and `OPENAI_API_KEY`. Start the reference tool service and copy its endpoint URLs into the same file. The service uses `SERPER_API_KEY` for Google web, image, and reverse-image search. [Tool service setup](services/README.md#run) · [Endpoint settings](services/README.md#wiring-the-agent-to-the-service)
 
-**3. Run and score.** The benchmark dataset is pending release. To try the code now, put your own task records and images in `data/` using the [dataset format](data/README.md). Run inference and evaluation from the repository root.
+**3. Download the dataset.** From the repository root, download the 223 questions, reference answers, and 286 input images from [Hugging Face](https://huggingface.co/datasets/sunminhao/CruxSearch) into `data/`.
+
+```bash
+python -m pip install huggingface_hub
+hf download sunminhao/CruxSearch --repo-type dataset --local-dir data \
+  --include 'benchmark.jsonl' --include 'images/*.jpg'
+```
+
+**4. Run and score.** Both scripts use the downloaded [task data](data/README.md).
 
 ```bash
 bash scripts/run_infer.sh
