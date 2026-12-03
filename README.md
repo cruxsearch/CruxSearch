@@ -7,14 +7,14 @@
 
 <p align="center">
   <a href="https://cruxsearch.github.io/">Project page</a> ·
-  <a href="https://cruxsearch.github.io/#overview">Paper overview</a> ·
+  <a href="https://arxiv.org/abs/2612.02042">Paper (arXiv)</a> ·
   <a href="https://cruxsearch.github.io/#leaderboard">Leaderboard</a> ·
   <a href="#quickstart">Quickstart</a> ·
   <a href="#citation">Cite</a>
 </p>
 
 <p align="center">
-  <img src="docs/assets/release-roadmap.svg" width="100%" alt="Release roadmap. Paper planned. Inference and evaluation code available in this repository. Dataset planned.">
+  <img src="docs/assets/release-roadmap.svg" width="100%" alt="Release roadmap. Paper available on arXiv. Inference and evaluation code available in this repository. Dataset planned.">
 </p>
 
 ## Inside the benchmark
