@@ -55,11 +55,14 @@ Inference saves trajectories under `runs/`. Evaluation writes per-attempt verdic
 <summary>BibTeX</summary>
 
 ```bibtex
-@misc{huang2026cruxsearch,
-  title        = {CruxSearch: Benchmarking Reasoning-Intensive Multimodal Agentic Search},
-  author       = {Huang, Li and Tao, Eric and Sun, Minhao and Liu, Liyan and Wu, Zhijing and Yu, Xiaohan and Mei, Lang and Feng, Chao and Ma, Jinchao and Kang, Sichen and Mo, Siyu and Ma, Ziao and Wang, Ying and Chen, Chong},
-  year         = {2026},
-  howpublished = {\url{https://cruxsearch.github.io}}
+@misc{sun2026cruxsearchbenchmarkingreasoningintensivemultimodal,
+  title         = {CruxSearch: Benchmarking Reasoning-Intensive Multimodal Agentic Search},
+  author        = {Minhao Sun and Eric Tao and Li Huang and Liyan Liu and Zhijing Wu and Xiaohan Yu and Lang Mei and Chao Feng and Jinchao Ma and Sichen Kang and Siyu Mo and Ziao Ma and Ying Wang and Chong Chen},
+  year          = {2026},
+  eprint        = {2612.02042},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.02042}
 }
 ```
 
